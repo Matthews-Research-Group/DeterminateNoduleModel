@@ -10,6 +10,8 @@ by **Rourou Ji, Joshua A.M. Kaste, and Megan L. Matthews**
    
 Author: rourouj2@illinois.edu
 
+Publisher: Metabolic Engineering (doi: 10.1016/j.ymben.2026.102553)
+
 ---
 
 ## 📂 Description 
