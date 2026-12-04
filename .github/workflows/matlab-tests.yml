@@ -1,0 +1,54 @@
+name: MATLAB Tests
+
+on:
+  push:
+  schedule:
+    - cron: 0 10 * * 1  # 3AM PST
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matlab-tests:
+    name: MATLAB tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Installs MATLAB on the runner. Public repositories get CI licensing
+      # automatically from MathWorks; for a private repository add a
+      # MATLAB Batch Token secret (MW_BATCH_TOKEN) and pass it via
+      # `batch-token: ${{ secrets.MW_BATCH_TOKEN }}`.
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2024b
+
+      # Runs the unit/integration suite under tests/test_kineticmodel. The
+      # kineticmodel folder is put on the path (source-folder) as a safety net;
+      # each test class also adds it in its TestClassSetup. JUnit output is
+      # written for the artifact upload below.
+      - name: Run unit tests
+        uses: matlab-actions/run-tests@v3
+        with:
+          select-by-folder: tests/test_kineticmodel
+          source-folder: kineticmodel
+          test-results-junit: test-results/results.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: matlab-test-results-${{ matrix.os }}
+          path: test-results/
+          if-no-files-found: ignore

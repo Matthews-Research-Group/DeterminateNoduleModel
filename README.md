@@ -30,3 +30,8 @@ This archive contains all the scripts required to construct the model and perfor
 MATLAB_R2023a, MATLAB toolbox, and HPC (Biocluster is used here) are required. If you are using a different version or operating system, some functions or toolbox features might be incompatible. Please adjust the source code accordingly to match your specific environment.
 
 
+---
+
+## C++/Python Ports
+
+C++ and Python versions of this model can be found [here](https://github.com/Matthews-Research-Group/DeterminateNoduleModelPorts).
